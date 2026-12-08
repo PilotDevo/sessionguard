@@ -2,11 +2,26 @@
 
 **A system-level daemon that keeps AI coding sessions intact when your projects move.**
 
+> **Archived (2026-12-08). SessionGuard is unmaintained and this repository is read-only.**
+>
+> - **Do not use it with Codex.** Codex now indexes sessions in versioned SQLite databases and
+>   compresses its rollouts with zstd. SessionGuard sees almost none of a Codex user's sessions,
+>   and its Codex re-key rewrites rollout files without updating Codex's own index, which
+>   leaves the two out of sync.
+> - **Why it was archived:** after eleven weeks of running daily on the author's machines, the
+>   daemon had not handled a single real project move. The moves that did happen were of Codex
+>   projects it could not see. Keeping up with Codex's private storage format at Codex's release
+>   pace is not worth it.
+> - **What to use instead:** in Claude Code, `/resume` then Ctrl+A lists sessions from every
+>   project and reopens one whose folder is gone in the current directory. In Codex,
+>   `codex resume --all` turns off the folder filter.
+> - The last release, v0.11.1, stays on crates.io, GitHub Releases and the Homebrew tap. Its
+>   Claude Code and OpenCode re-key (`sessionguard rekey --tool claude_code` or
+>   `--tool opencode`) still worked on 2026-12-08. Use it at your own risk.
+
 [![Crates.io](https://img.shields.io/crates/v/sessionguard.svg)](https://crates.io/crates/sessionguard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
-[![CI](https://github.com/PilotDevo/sessionguard/actions/workflows/ci.yml/badge.svg)](https://github.com/PilotDevo/sessionguard/actions/workflows/ci.yml)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Built with Tokio](https://img.shields.io/badge/async-Tokio-blue.svg)](https://tokio.rs)
 [![SQLite](https://img.shields.io/badge/storage-SQLite-003B57.svg?logo=sqlite)](https://www.sqlite.org)
 [![Platform: macOS | Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey.svg)]()

@@ -6,6 +6,9 @@ in the same change.
 
 ## Purpose
 
+**The project is archived (2026-12-08) and the GitHub repository is read-only.** Don't start
+new work here without the maintainer's ask. The reasons are in the README notice.
+
 SessionGuard (`sessionguard`, Rust, MIT) is a filesystem daemon and CLI that keeps AI coding
 sessions intact when projects move. It rewrites path references inside a project, re-keys the
 tools' home-directory session stores, takes a per-project session census (locally or across
@@ -18,8 +21,8 @@ them are in `docs/ARCHITECTURE.md`; read the relevant section before changing a 
 - **`local` dev only.** Build and test in `target/`. Tests and the dogfood scripts isolate
   themselves with `SESSIONGUARD_DATA_DIR` and `SESSIONGUARD_CONFIG_DIR`; use scratch values
   for any manual run too, so nothing reads or writes the real `~/.config`, data dir or `$HOME`.
-- **Maintainer machines run the released daemon as a login service** against real session
-  stores. Without the maintainer's explicit ask, don't `cargo install` over it, run
+- **Maintainer machines no longer run the daemon** (decommissioned 2026-12-08). Without the
+  maintainer's explicit ask, don't `cargo install` it, run
   `service install|uninstall`, `start`/`stop`, or run mutating commands (`rekey`, `migrate`,
   `migrate-cleanup --execute`, `undo`, `update`, `import`, `init`, `watch`/`unwatch`)
   against real stores. Read-only use is fine: `status [--deep]`, `sessions`, `inventory`,

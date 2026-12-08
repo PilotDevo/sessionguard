@@ -104,6 +104,9 @@ resolve_install_dir() {
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 main() {
+    warn "SessionGuard is archived and unmaintained (2026-12-08). Do not use it with Codex:"
+    warn "its Codex re-key leaves Codex's session index out of sync. See https://github.com/${REPO}#readme"
+
     need curl
     need tar
 
