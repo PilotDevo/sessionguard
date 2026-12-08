@@ -2,9 +2,12 @@
 
 ## Supported Versions
 
+SessionGuard is archived (2026-12-08). No version receives security fixes, and no further
+releases are planned.
+
 | Version | Supported |
 | ------- | --------- |
-| 0.11.x   | ✅ Yes     |
+| 0.11.x   | ❌ No (archived 2026-12-08) |
 | < 0.8   | ⚠️ Best-effort (upgrade to the latest 0.8.x) |
 
 ## Reporting a Vulnerability

@@ -6,6 +6,9 @@ in real-world dogfooding.
 
 ## Where we are
 
+**Archived 2026-12-08.** No further development is planned; see the notice at the top of the
+README. The milestones below are the record of what shipped and what was planned.
+
 **v0.11.0 (current)** — **Safe to actually run.** A ground-truth audit (running
 it, not reading tests or docs) found SessionGuard had never reconciled a real
 session on either of the author's machines. The code worked in isolation; the
