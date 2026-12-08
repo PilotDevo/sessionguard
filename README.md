@@ -15,11 +15,11 @@
 > - **What to use instead:** in Claude Code, `/resume` then Ctrl+A lists sessions from every
 >   project and reopens one whose folder is gone in the current directory. In Codex,
 >   `codex resume --all` turns off the folder filter.
-> - The last release, v0.11.1, stays on crates.io, GitHub Releases and the Homebrew tap. Its
+> - The last release, v0.11.1, stays on GitHub Releases and the Homebrew tap. Every version
+>   has been yanked from crates.io, so `cargo install sessionguard` no longer works. Its
 >   Claude Code and OpenCode re-key (`sessionguard rekey --tool claude_code` or
 >   `--tool opencode`) still worked on 2026-12-08. Use it at your own risk.
 
-[![Crates.io](https://img.shields.io/crates/v/sessionguard.svg)](https://crates.io/crates/sessionguard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Built with Tokio](https://img.shields.io/badge/async-Tokio-blue.svg)](https://tokio.rs)
@@ -131,8 +131,11 @@ Auto-detects your OS and architecture, downloads the right pre-built binary, and
 
 ### Cargo (any platform with Rust)
 
+Every version was yanked from crates.io on 2026-12-08, so `cargo install sessionguard` fails.
+Install the last release from its git tag instead:
+
 ```bash
-cargo install sessionguard
+cargo install --git https://github.com/PilotDevo/sessionguard --tag v0.11.1 --locked
 ```
 
 ### Build from source
